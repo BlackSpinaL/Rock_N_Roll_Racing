@@ -1,8 +1,9 @@
+# --- INICIO PARTE 1 ---
 import streamlit as st
 import random
 import time
 
-st.set_page_config(page_title="Rock N' Roll Racing - Tabuleiro 1v1", page_icon="🏁", layout="centered")
+st.set_page_config(page_title="Rock N' Roll Racing 1v1", page_icon="🏁", layout="centered")
 
 CARROS = {
     "Marauder 🏎️": {"emoji": "🏎️", "hp": 6, "misseis": 3, "minas": 2, "nitros": 2, "desc": "Equilibrado em tudo."},
@@ -43,6 +44,19 @@ def get_game_state():
         "jogadores": {"P1": None, "P2": None},
         "acoes_turno": {"P1": None, "P2": None}
     }
+
+state = get_game_state()
+
+def resetar_corrida():
+    state["pista"] = gerar_pista()
+    state["minas"] = {}
+    state["turno"] = 1
+    state["vencedor"] = None
+    state["logs"] = ["🎙️ LARRY DIZ: Nova pista gerada! Todos prontos na largada!"]
+    state["jogadores"] = {"P1": None, "P2": None}
+    state["acoes_turno"] = {"P1": None, "P2": None}
+# --- FIM PARTE 1 ---
+# --- INICIO PARTE 2 ---
 def resolver_turno():
     p1 = state["jogadores"]["P1"]
     p2 = state["jogadores"]["P2"]
@@ -75,6 +89,8 @@ def resolver_turno():
             casa_rel = p["pos"] % TOTAL_CASAS_VOLTA
             state["minas"][(casa_rel, p["faixa"])] = pid
             novos_logs.append(f"💣 {p['nome']} deixou uma mina na pista!")
+# --- FIM PARTE 2 ---
+# --- INICIO PARTE 3 ---
     for pid, p, a in [("P1", p1, a1), ("P2", p2, a2)]:
         if p["atordoado"]:
             p["atordoado"] = False
@@ -128,6 +144,8 @@ def resolver_turno():
     state["logs"] = novos_logs + state["logs"]
     state["acoes_turno"] = {"P1": None, "P2": None}
     state["turno"] += 1
+# --- FIM PARTE 3 ---
+# --- INICIO PARTE 4 ---
 st.title("🏁 Rock N' Roll Racing - Tabuleiro 1v1")
 
 with st.expander("📖 COMO JOGAR E LEGENDA DA PISTA", expanded=False):
@@ -221,13 +239,4 @@ for pos_abs in range(min(META_FINAL, eu["pos"] + 9), max(0, eu["pos"] - 2) - 1, 
 st.divider()
 for linha in state["logs"][:6]:
     st.write(linha)
-state = get_game_state()
-
-def resetar_corrida():
-    state["pista"] = gerar_pista()
-    state["minas"] = {}
-    state["turno"] = 1
-    state["vencedor"] = None
-    state["logs"] = ["🎙️ LARRY DIZ: Nova pista gerada! Todos prontos na largada!"]
-    state["jogadores"] = {"P1": None, "P2": None}
-    state["acoes_turno"] = {"P1": None, "P2": None}
+# --- FIM PARTE 4 ---
